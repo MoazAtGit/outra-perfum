@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outra Perfume — Luxury Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c9a961;
+    --gold-light:#e3c98a;
+    --dark:#0f0e0c;
+    --dark-2:#1a1815;
+    --cream:#f7f4ee;
+    --text:#2b2823;
+    --muted:#8a8378;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.02em}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .container{max-width:1280px;margin:0 auto;padding:0 32px}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:22px 0;
+    transition:all .4s ease;
+    background:transparent;
+  }
+  header.scrolled{
+    background:rgba(247,244,238,.95);
+    backdrop-filter:blur(12px);
+    padding:14px 0;
+    box-shadow:0 2px 30px rgba(0,0,0,.06);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;font-weight:600;letter-spacing:.18em;
+    color:var(--dark);
+    text-transform:uppercase;
+  }
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:38px;list-style:none}
+  .nav-links a{
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text);font-weight:400;position:relative;padding:6px 0;
+    transition:color .3s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width .35s ease;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a:hover::after{width:100%}
+  .nav-icons{display:flex;gap:22px;align-items:center}
+  .icon-btn{
+    background:none;border:none;cursor:pointer;position:relative;
+    color:var(--text);transition:color .3s;display:flex;align-items:center;
+  }
+  .icon-btn:hover{color:var(--gold)}
+  .icon-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+  .cart-count{
+    position:absolute;top:-8px;right:-10px;
+    background:var(--gold);color:#fff;font-size:10px;
+    width:17px;height:17px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:600;
+  }
+  .menu-toggle{display:none}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    height:100vh;min-height:640px;position:relative;
+    display:flex;align-items:center;
+    background:
+      linear-gradient(100deg,rgba(15,14,12,.82) 0%,rgba(15,14,12,.45) 55%,rgba(15,14,12,.15) 100%),
+      url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    color:#fff;
+  }
+  .hero-content{max-width:600px;padding-top:40px}
+  .hero-tag{
+    font-size:12px;letter-spacing:.35em;text-transform:uppercase;
+    color:var(--gold-light);margin-bottom:26px;display:flex;align-items:center;gap:14px;
+  }
+  .hero-tag::before{content:'';width:44px;height:1px;background:var(--gold-light)}
+  .hero h1{
+    font-size:clamp(48px,7vw,86px);line-height:1.02;font-weight:300;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-light)}
+  .hero p{
+    font-size:16px;color:rgba(255,255,255,.78);max-width:440px;
+    margin-bottom:40px;font-weight:300;letter-spacing:.02em;
+  }
+  .btn{
+    display:inline-block;padding:16px 44px;
+    font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    border:1px solid var(--gold);color:var(--gold-light);
+    background:transparent;cursor:pointer;transition:all .4s ease;
+    font-family:'Jost',sans-serif;font-weight:500;
+  }
+  .btn:hover{background:var(--gold);color:var(--dark);letter-spacing:.3em}
+  .btn-solid{background:var(--gold);color:var(--dark)}
+  .btn-solid:hover{background:var(--gold-light)}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(255,255,255,.6);display:flex;flex-direction:column;
+    align-items:center;gap:12px;
+  }
+  .scroll-hint::after{
+    content:'';width:1px;height:44px;background:rgba(255,255,255,.4);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section{padding:110px 0}
+  .section-head{text-align:center;margin-bottom:70px}
+  .section-head .eyebrow{
+    font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:clamp(34px,4.4vw,52px);color:var(--dark);font-weight:300;
+  }
+  .section-head p{
+    max-width:520px;margin:18px auto 0;color:var(--muted);
+    font-size:15px;font-weight:300;
+  }
+
+  /* ---------- COLLECTION ---------- */
+  .collection{background:var(--cream)}
+  .products{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:36px;
+  }
+  .product{
+    background:#fff;position:relative;overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+    cursor:pointer;
+  }
+  .product:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.1)}
+  .product-img{
+    position:relative;height:320px;overflow:hidden;background:#f0ece4;
+  }
+  .product-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .product:hover .product-img img{transform:scale(1.08)}
+  .badge{
+    position:absolute;top:16px;left:16px;z-index:2;
+    background:var(--dark);color:var(--gold-light);
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 12px;
+  }
+  .badge.new{background:var(--gold);color:var(--dark)}
+  .product-body{padding:26px 24px 28px;text-align:center}
+  .product-body .brand{
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  .product-body h3{
+    font-size:22px;color:var(--dark);margin-bottom:8px;font-weight:500;
+  }
+  .product-body .notes{
+    font-size:12px;color:var(--muted);letter-spacing:.04em;
+    margin-bottom:18px;font-weight:300;
+  }
+  .price-row{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin-bottom:20px;
+  }
+  .price{font-size:19px;color:var(--dark);font-weight:500;letter-spacing:.04em}
+  .price-old{font-size:14px;color:var(--muted);text-decoration:line-through}
+  .add-btn{
+    width:100%;padding:13px;border:1px solid var(--dark);
+    background:transparent;color:var(--dark);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    cursor:pointer;transition:all .35s ease;
+    font-family:'Jost',sans-serif;font-weight:500;
+  }
+  .add-btn:hover{background:var(--dark);color:var(--gold-light)}
+
+  /* ---------- FEATURES ---------- */
+  .features{background:var(--dark-2);color:#fff}
+  .features .section-head h2{color:#fff}
+  .features .section-head p{color:rgba(255,255,255,.55)}
+  .feat-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:50px;text-align:center;
+  }
+  .feat-icon{
+    width:64px;height:64px;margin:0 auto 26px;
+    border:1px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feat-icon svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4}
+  .feat h4{font-size:21px;color:#fff;margin-bottom:12px;font-weight:500}
+  .feat p{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7}
+
+  /* ---------- STORY ---------- */
+  .story{
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    gap:80px;
+  }
+  .story-img{position:relative}
+  .story-img img{height:560px;object-fit:cover;width:100%}
+  .story-img::before{
+    content:'';position:absolute;top:28px;left:-28px;
+    width:100%;height:100%;border:1px solid var(--gold);z-index:-1;
+  }
+  .story-text .eyebrow{
+    font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:20px;
+  }
+  .story-text h2{
+    font-size:clamp(32px,4vw,46px);color:var(--dark);
+    margin-bottom:24px;font-weight:300;line-height:1.15;
+  }
+  .story-text p{
+    color:var(--muted);font-size:15px;margin-bottom:20px;font-weight:300;
+  }
+  .story-stats{
+    display:flex;gap:46px;margin-top:38px;padding-top:34px;
+    border-top:1px solid rgba(0,0,0,.08);
+  }
+  .stat-num{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold);line-height:1}
+  .stat-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:#fff}
+  .testi-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:34px;
+  }
+  .testi{
+    padding:40px 34px;border:1px solid rgba(0,0,0,.07);
+    transition:border-color .4s,transform .4s;background:#fff;
+  }
+  .testi:hover{border-color:var(--gold);transform:translateY(-6px)}
+  .stars{color:var(--gold);letter-spacing:3px;margin-bottom:18px;font-size:14px}
+  .testi p{
+    font-family:'Cormorant Garamond',serif;font-size:18px;
+    color:var(--text);line-height:1.6;margin-bottom:24px;font-style:italic;
+  }
+  .testi-author{display:flex;align-items:center;gap:14px}
+  .avatar{
+    width:44px;height:44px;border-radius:50%;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--dark);font-weight:600;font-size:15px;font-family:'Jost',sans-serif;
+  }
+  .author-name{font-size:14px;font-weight:500;color:var(--dark)}
+  .author-role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{
+    background:var(--dark);
+    background-image:radial-gradient(circle at 20% 50%,rgba(201,169,97,.12),transparent 55%);
+    text-align:center;color:#fff;
+  }
+  .newsletter h2{font-size:clamp(32px,4.4vw,48px);color:#fff;margin-bottom:16px;font-weight:300}
+  .newsletter p{color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 40px;font-weight:300}
+  .news-form{
+    display:flex;max-width:520px;margin:0 auto;gap:0;
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .news-form input{
+    flex:1;background:transparent;border:none;padding:17px 22px;
+    color:#fff;font-family:'Jost',sans-serif;font-size:14px;outline:none;
+  }
+  .news-form input::placeholder{color:rgba(255,255,255,.4)}
+  .news-form button{
+    padding:17px 38px;background:var(--gold);border:none;
+    color:var(--dark);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;
+    font-weight:600;transition:background .3s;
+  }
+  .news-form button:hover{background:var(--gold-light)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--dark-2);color:rgba(255,255,255,.6);padding:80px 0 0}
+  .footer-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:50px;
+    padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .footer-logo{
+    font-family:'Cormorant Garamond',serif;font-size:26px;
+    color:#fff;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;
+  }
+  .footer-logo span{color:var(--gold)}
+  .footer-col h5{
+    color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    margin-bottom:22px;font-family:'Jost',sans-serif;font-weight:500;
+  }
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:12px}
+  .footer-col a{font-size:14px;font-weight:300;transition:color .3s}
+  .footer-col a:hover{color:var(--gold)}
+  .footer-about{font-size:14px;font-weight:300;line-height:1.8;max-width:320px}
+  .socials{display:flex;gap:14px;margin-top:24px}
+  .socials a{
+    width:38px;height:38px;border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:all .3s;
+  }
+  .socials a:hover{border-color:var(--gold);background:var(--gold)}
+  .socials a:hover svg{stroke:var(--dark)}
+  .socials svg{width:16px;height:16px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:1.5;transition:stroke .3s}
+  .footer-bottom{
+    padding:28px 0;display:flex;justify-content:space-between;
+    font-size:12px;letter-spacing:.06em;font-weight:300;
+  }
+
+  /* ---------- CART DRAWER ---------- */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;
+    opacity:0;visibility:hidden;transition:all .4s;
+  }
+  .cart-overlay.open{opacity:1;visibility:visible}
+  .cart-drawer{
+    position:fixed;top:0;right:0;height:100%;width:400px;max-width:90vw;
+    background:var(--cream);z-index:2001;transform:translateX(100%);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;
+  }
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-header{
+    padding:28px 30px;display:flex;justify-content:space-between;
+    align-items:center;border-bottom:1px solid rgba(0,0,0,.08);
+  }
+  .cart-header h3{font-size:22px;color:var(--dark);font-weight:500}
+  .close-cart{background:none;border:none;font-size:26px;cursor:pointer;color:var(--text);line-height:1}
+  .cart-items{flex:1;overflow-y:auto;padding:10px 30px}
+  .cart-item{
+    display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .cart-item img{width:70px;height:70px;object-fit:cover;background:#f0ece4}
+  .cart-item-info{flex:1}
+  .cart-item-info h4{font-size:16px;color:var(--dark);margin-bottom:4px;font-weight:500}
+  .cart-item-info .ci-price{font-size:14px;color:var(--gold);font-weight:500}
+  .ci-qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .ci-qty button{
+    width:24px;height:24px;border:1px solid rgba(0,0,0,.15);
+    background:none;cursor:pointer;font-size:14px;line-height:1;
+    transition:all .25s;
+  }
+  .ci-qty button:hover{background:var(--dark);color:#fff}
+  .ci-remove{
+    background:none;border:none;color:var(--muted);font-size:11px;
+    letter-spacing:.1em;cursor:pointer;text-transform:uppercase;
+    align-self:flex-start;padding:0;
+  }
+  .ci-remove:hover{color:#c0392b}
+  .cart-empty{
+    text-align:center;padding:80px 20px;color:var(--muted);
+    font-size:14px;font-weight:300;
+  }
+  .cart-footer{
+    padding:24px 30px 30px;border-top:1px solid rgba(0,0,0,.08);
+  }
+  .cart-total{
+    display:flex;justify-content:space-between;margin-bottom:20px;
+    font-size:15px;letter-spacing:.06em;
+  }
+  .cart-total span:last-child{font-weight:600;color:var(--dark);font-size:19px}
+  .checkout-btn{
+    width:100%;padding:16px;background:var(--dark);color:var(--gold-light);
+    border:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;
+    transition:all .35s;
+  }
+  .checkout-btn:hover{background:var(--gold);color:var(--dark)}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translate(-50%,120px);
+    background:var(--dark);color:var(--gold-light);padding:15px 34px;
+    font-size:13px;letter-spacing:.1em;z-index:3000;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    white-space:nowrap;
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .menu-toggle{display:flex}
+    .story{grid-template-columns:1fr;gap:50px}
+    .story-img img{height:400px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .section{padding:80px 0}
+    .container{padding:0 22px}
+  }
+  @media(max-width:560px){
+    .footer-grid{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+    .story-stats{gap:30px}
+    .stat-num{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container nav">
+    <a href="#" class="logo">Outra<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Cart" id="cartBtn">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Est. 2015 — Parisian Craft</div>
+      <h1>Every drop tells a <em>silent</em> story.</h1>
+      <p>Handcrafted luxury fragrances blending rare botanicals with modern artistry. Discover the scent that speaks before you do.</p>
+      <a href="#collection" class="btn">Explore Collection</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section collection" id="collection">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Signature Scents</div>
+      <h2>The Collection</h2>
+      <p>Each fragrance is a composition of rare essences, aged and refined to perfection.</p>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Outra Standard</div>
+      <h2>Why Choose Outra</h2>
+      <p>We obsess over every detail, from raw ingredients to the final seal.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg></div>
+        <h4>Rare Ingredients</h4>
+        <p>Sourced from the world's finest gardens and distilleries, each essence is chosen for purity and character.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Cruelty Free</h4>
+        <p>No animal testing, ever. Our formulas are vegan, sustainable, and kind to the planet.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Long Lasting</h4>
+        <p>High concentration of pure oils ensures a scent that lingers from morning to midnight.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <h4>Luxury Packaging</h4>
+        <p>Each bottle arrives in a hand-finished box, designed to be as memorable as the scent inside.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section" id="story">
+  <div class="container story">
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=80" alt="Perfume crafting">
+    </div>
+    <div class="story-text reveal">
+      <div class="eyebrow">Our Heritage</div>
+      <h2>A decade of crafting the invisible art.</h2>
+      <p>Founded in a small Parisian atelier, Outra began with a simple belief: fragrance is the most intimate form of self-expression. What started as a passion project between two perfumers has grown into a globally recognized house of scent.</p>
+      <p>Every bottle is still blended by hand, in small batches, using techniques passed down through generations. We never rush the process — because true luxury takes time.</p>
+      <div class="story-stats">
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+        <div>
+          <div class="stat-num">48</div>
+          <div class="stat-label">Unique Scents</div>
+        </div>
+        <div>
+          <div class="stat-num">120k</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Client Voices</div>
+      <h2>What They Say</h2>
+      <p>Thousands of people have found their signature scent with Outra.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Noir Absolu is the only perfume I've worn for three years. It's become part of my identity — people recognize me by it before they see me."</p>
+        <div class="testi-author">
+          <div class="avatar">S</div>
+          <div>
+            <div class="author-name">Sophia Laurent</div>
+            <div class="author-role">Fashion Editor</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The quality is unmatched. I've tried dozens of luxury houses, but nothing compares to the depth and longevity of Outra's fragrances."</p>
+        <div class="testi-author">
+          <div class="avatar">M</div>
+          <div>
+            <div class="author-name">Marcus Chen</div>
+            <div class="author-role">Architect</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p>"From the packaging to the first spray, everything feels intentional. This is what luxury should feel like — quiet, confident, unforgettable."</p>
+        <div class="testi-author">
+          <div class="avatar">A</div>
+          <div>
+            <div class="author-name">Amara Okafor</div>
+            <div class="author-role">Creative Director</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section newsletter" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <h2>Join the Outra Circle</h2>
+      <p>Be the first to discover new launches, private events, and receive 10% off your first order.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">Outra<span>.</span></div>
+        <p class="footer-about">Crafting rare, hand-blended fragrances from our atelier in Paris since 2015. Because scent is memory made visible.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">Women's Fragrances</a></li>
+          <li><a href="#">Men's Fragrances</a></li>
+          <li><a href="#">Unisex Collection</a></li>
+          <li><a href="#">Gift Sets</a></li>
+          <li><a href="#">Discovery Kits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Outra Perfume. All rights reserved.</span>
+      <span>Made with passion in Paris</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Bag</h3>
+    <button class="close-cart" id="closeCart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+/* ---------- PRODUCT DATA ---------- */
+const products = [
+  { id:1, name:'Noir Absolu', brand:'Outra Signature', notes:'Oud · Amber · Musk', price:185, old:220, img:'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80', badge:'Bestseller' },
+  { id:2, name:'Rose Éternelle', brand:'Outra Signature', notes:'Rose · Peony · Vanilla', price:165, old:null, img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80', badge:'New' },
+  { id:3, name:'Bois Sauvage', brand:'Outra Homme', notes:'Sandalwood · Vetiver · Cedar', price:195, old:null, img:'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=700&q=80', badge:null },
+  { id:4, name:'Fleur Blanche', brand:'Outra Signature', notes:'Jasmine · Orange Blossom', price:155, old:180, img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=700&q=80', badge:'Sale' },
+  { id:5, name:'Ambre Royale', brand:'Outra Privé', notes:'Amber · Saffron · Leather', price:245, old:null, img:'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=80', badge:null },
+  { id:6, name:'Eau de Lumière', brand:'Outra Signature', notes:'Bergamot · Neroli · White Tea', price:145, old:null, img:'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=80', badge:null },
+  { id:7, name:'Oud Mystique', brand:'Outra Privé', notes:'Oud · Rose · Patchouli', price:265, old:300, img:'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=80', badge:'Sale' },
+  { id:8, name:'Jardin Secret', brand:'Outra Signature', notes:'Fig · Green Leaves · Musk', price:160, old:null, img:'https://images.unsplash.com/photo-1592914610354-fd354ea45e48?auto=format&fit=crop&w=700&q=80', badge:'New' }
+];
+
+/* ---------- RENDER PRODUCTS ---------- */
+const productsEl = document.getElementById('products');
+products.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'product reveal';
+  card.style.transitionDelay = (i % 4) * 0.08 + 's';
+  card.innerHTML = `
+    <div class="product-img">
+      ${p.badge ? `<span class="badge ${p.badge==='New'?'new':''}">${p.badge}</span>` : ''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+    </div>
+    <div class="product-body">
+      <div class="brand">${p.brand}</div>
+      <h3>${p.name}</h3>
+      <div class="notes">${p.notes}</div>
+      <div class="price-row">
+        <span class="price">$${p.price}</span>
+        ${p.old ? `<span class="price-old">$${p.old}</span>` : ''}
+      </div>
+      <button class="add-btn" data-id="${p.id}">Add to Bag</button>
+    </div>
+  `;
+  productsEl.appendChild(card);
+});
+
+/* ---------- CART LOGIC ---------- */
+let cart = [];
+const cartCountEl = document.getElementById('cartCount');
+const cartItemsEl = document.getElementById('cartItems');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartDrawer = document.getElementById('cartDrawer');
+const cartOverlay = document.getElementById('cartOverlay');
+const toast = document.getElementById('toast');
+
+function openCart(){ cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); }
+function closeCart(){ cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); }
+
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+function renderCart(){
+  if(cart.length === 0){
+    cartItemsEl.innerHTML = '<div class="cart-empty">Your bag is empty.<br>Discover your signature scent.</div>';
+    cartTotalEl.textContent = '$0.00';
+    cartCountEl.textContent = '0';
+    return;
+  }
+  cartItemsEl.innerHTML = '';
+  let total = 0, count = 0;
+  cart.forEach(item => {
+    total += item.price * item.qty;
+    count += item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <div class="ci-price">$${item.price}</div>
+        <div class="ci-qty">
+          <button data-act="dec" data-id="${item.id}">−</button>
+          <span>${item.qty}</span>
+          <button data-act="inc" data-id="${item.id}">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" data-act="rm" data-id="${item.id}">Remove</button>
+    `;
+    cartItemsEl.appendChild(row);
+  });
+  cartTotalEl.textContent = '$' + total.toFixed(2);
+  cartCountEl.textContent = count;
+}
+
+document.addEventListener('click', e => {
+  const addBtn = e.target.closest('.add-btn');
+  if(addBtn){
+    const id = +addBtn.dataset.id;
+    const prod = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+    if(existing) existing.qty++;
+    else cart.push({...prod, qty:1});
+    renderCart();
+    showToast(`${prod.name} added to bag`);
+    return;
+  }
+  const actBtn = e.target.closest('[data-act]');
+  if(actBtn){
+    const id = +actBtn.dataset.id;
+    const act = actBtn.dataset.act;
+    const item = cart.find(c => c.id === id);
+    if(!item) return;
+    if(act === 'inc') item.qty++;
+    if(act === 'dec'){ item.qty--; if(item.qty <= 0) cart = cart.filter(c => c.id !== id); }
+    if(act === 'rm') cart = cart.filter(c => c.id !== id);
+    renderCart();
+  }
+});
+
+/* ---------- HEADER SCROLL ---------- */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- NEWSLETTER ---------- */
+document.getElementById('newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  e.target.reset();
+  showToast('Welcome to the Outra Circle ✦');
+});
+</script>
+</body>
+</html>
